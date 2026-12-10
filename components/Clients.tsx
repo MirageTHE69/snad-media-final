@@ -4,9 +4,12 @@ const LOGOS: [string, string][] = [
   ["8", "Alembic"], ["35", "PhysicsWallah"], ["36", "TransStadia University"], ["25", "Shivanta Group"], ["4", "Ratnam Group"],
   ["41", "Spice Cottage"], ["42", "NIGHM"], ["43", "TSA The Sorted Agency"], ["5", "Lilleria Group"], ["6", "Ritz Lane"],
   ["3", "Nilamber Group"], ["29", "Sizzante"], ["32-1", "Ethnic thali restaurant"], ["all-logo", "Dutt Aashray"],
+  ["30", "All About Smiles"], ["20", "Vraj Group of Dental Clinics"], ["26", "Karlo Startup"], ["11", "Shyam Enterprise"], ["18", "Thenx The Fitness Studio"],
+  ["15", "Bay'90"], ["21", "Fifth Ventricle"], ["12", "Vadodara Properties"], ["14", "Bliss Avenue"], ["13", "HGE"],
 ];
-const ROW_A = LOGOS.slice(0, 10);
-const ROW_B = LOGOS.slice(10);
+// alternate so each row mixes big brands and local favourites
+const ROW_A = LOGOS.filter((_, i) => i % 2 === 0);
+const ROW_B = LOGOS.filter((_, i) => i % 2 === 1);
 
 function Row({ list, reverse }: { list: [string, string][]; reverse?: boolean }) {
   // duplicated so the -50% marquee loops seamlessly
