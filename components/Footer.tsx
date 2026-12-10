@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Logo from "./Logo";
 import { CONTACT, STOPS } from "@/lib/data";
 import { serviceHrefByStop } from "@/lib/services";
 
@@ -9,7 +8,7 @@ export default function Footer() {
       <div className="border-strip border-strip-footer" aria-hidden="true" />
       <div className="footer-grid">
         <div>
-          <Link href="/" aria-label="SNAD Media home"><Logo variant="footer" /></Link>
+          <Link href="/" aria-label="SNAD Media home" className="footer-logo"><img src="/img/snad-logo.webp" alt="SNAD Media" width={900} height={600} loading="lazy" /></Link>
           <p className="footer-about">Creative, media and technology agency. Fassst, young and sorted.</p>
         </div>
         <div className="footer-col">
@@ -26,8 +25,9 @@ export default function Footer() {
           <Link href="/careers">Careers</Link>
           <Link href="/contact">Contact</Link>
           <div className="socials">
-            <a href="#" aria-label="SNAD Media on Instagram">Instagram</a>
-            <a href="#" aria-label="SNAD Media on LinkedIn">LinkedIn</a>
+            <a href="https://www.instagram.com/snadmedia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://in.linkedin.com/company/snadmedia" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.facebook.com/snadmediaofficial/" target="_blank" rel="noopener noreferrer">Facebook</a>
           </div>
         </div>
         <div>

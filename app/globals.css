@@ -122,7 +122,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) - 3px); }
 .pill-ink { background: var(--ink); color: #fff; }
 .pill-teal { background: var(--teal); color: var(--ink); }
 
-.h2 { margin: 14px 0 0; font: 400 clamp(38px, 5.4vw, 80px)/0.95 var(--display); text-wrap: balance; }
+.h2 { overflow-wrap: break-word; margin: 14px 0 0; font: 400 clamp(38px, 5.4vw, 80px)/0.95 var(--display); text-wrap: balance; }
 .h2-shadow { color: #fff; text-shadow: 5px 5px 0 var(--ink); }
 .lead { margin: 0 0 22px; max-width: 460px; font-size: 18px; line-height: 1.5; font-weight: 500; text-wrap: pretty; }
 .lead-light { color: var(--paper); font-weight: 400; }
@@ -441,11 +441,11 @@ html.no-splash .splash { display: none; }
 /* ---------- acronym ---------- */
 .acronym { background: var(--yellow); padding: clamp(56px, 7vw, 110px) var(--pad-x); }
 .acr-h { margin: 16px 0 18px; font-size: clamp(40px, 5.4vw, 80px); }
-.rick-back { position: relative; justify-self: center; width: min(440px, 100%); aspect-ratio: 568 / 673; background: none; border: 0; padding: 0; cursor: pointer; }
+.rick-back { position: relative; container-type: inline-size; justify-self: center; width: min(440px, 100%); aspect-ratio: 568 / 673; background: none; border: 0; padding: 0; cursor: pointer; }
 .rick-back > img { width: 100%; height: 100%; display: block; transition: transform 0.3s var(--ease); }
 .rick-back-plate { position: absolute; left: 31%; top: 43%; width: 39%; height: 23%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2%; perspective: 400px; }
-.rick-back-word { font: 400 clamp(20px, 3vw, 40px)/1 var(--display); color: var(--red); animation: sw-flip 0.45s var(--ease) both; }
-.rick-back-line { font-size: clamp(10px, 0.95vw, 13px); font-weight: 700; line-height: 1.25; margin-top: 4px; color: var(--ink); }
+.rick-back-word { font: 400 6.8cqw/1 var(--display); color: var(--red); animation: sw-flip 0.45s var(--ease) both; }
+.rick-back-line { font-size: 2.6cqw; font-weight: 700; line-height: 1.25; margin-top: 4px; color: var(--ink); }
 .rick-back-count {
   position: absolute; right: -4%; top: 6%; background: var(--red); color: #fff; border: 3px solid var(--ink);
   border-radius: 999px; padding: 6px 12px; font: 800 15px var(--body); transform: rotate(8deg);
@@ -455,11 +455,11 @@ html.no-splash .splash { display: none; }
 .milestones { position: relative; background: var(--cream); padding: clamp(56px, 7vw, 100px) 0 0; overflow: hidden; }
 .milestones .h2 { margin: 0; font-size: clamp(40px, 5.4vw, 80px); }
 .stones { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: clamp(14px, 3vw, 48px); padding: clamp(30px, 4vw, 56px) 18px 0; z-index: 2; }
-.stone { position: relative; width: clamp(140px, 18vw, 230px); aspect-ratio: 525 / 657; }
+.stone { position: relative; width: clamp(140px, 18vw, 230px); aspect-ratio: 525 / 657; container-type: inline-size; }
 .stone > img { width: 100%; height: 100%; display: block; }
 .stone-text { position: absolute; left: 4%; top: 32%; width: 66%; height: 60%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.stone-num { font: 400 clamp(28px, 3.4vw, 52px)/1 var(--display); color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stone-label { font-size: clamp(12px, 1.05vw, 15px); font-weight: 800; line-height: 1.2; margin-top: 4px; }
+.stone-num { font: 400 15.5cqw/1 var(--display); color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stone-label { font-size: 6.6cqw; font-weight: 800; line-height: 1.2; margin-top: 4px; padding: 0 3cqw; }
 .stones-road { position: relative; height: 80px; margin-top: -16px; background: url(/img/road-strip.webp) repeat-x left center / auto 150%; border-top: 3px solid var(--ink); }
 
 /* ---------- studio seven nine ---------- */
@@ -508,10 +508,11 @@ html.no-splash .splash { display: none; }
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), opacity 0.7s ease, translate 0.8s var(--ease);
 }
 .permit-top {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; min-width: 0;
   background: var(--ink); color: var(--yellow); padding: 10px 14px;
   font-weight: 800; font-size: 11px; letter-spacing: 0.14em;
 }
+.permit-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .permit-no { background: var(--c); color: var(--t, var(--ink)); border: 2px solid var(--yellow); border-radius: 999px; padding: 2px 8px; letter-spacing: 0.06em; white-space: nowrap; }
 .permit-photo {
   position: relative; margin: 14px 14px 0; aspect-ratio: 4 / 4.4; border: 3px solid var(--ink); border-radius: 12px;
@@ -546,7 +547,7 @@ html.no-splash .splash { display: none; }
 .contact { position: relative; background: var(--teal); padding: clamp(64px, 8vw, 120px) var(--pad-x); overflow: hidden; }
 .split-contact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(32px, 5vw, 72px); max-width: 1240px; }
 .contact-left { position: relative; }
-.plate { position: relative; width: min(560px, 100%); }
+.plate { position: relative; width: min(560px, 96%); }
 .plate > img:first-child { width: 100%; display: block; transform: rotate(-3deg); filter: drop-shadow(8px 8px 0 var(--ink)); }
 .plate-tiger { position: absolute; right: -2%; bottom: -24%; width: clamp(110px, 15vw, 220px); transform: scale(0); transform-origin: 50% 80%; transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .contact-h { margin: clamp(40px, 5vw, 64px) 0 12px; font-size: clamp(40px, 5vw, 76px); color: var(--ink); }
@@ -747,3 +748,18 @@ html.doodle-cursor, html.doodle-cursor * { cursor: none !important; }
   .rv { opacity: 1; translate: none; }
   .cloud { transform: translateX(var(--rest, 0)); }
 }
+
+/* footer logo artwork */
+.footer-logo { display: inline-block; }
+.footer-logo img { display: block; width: min(230px, 70vw); height: auto; border-radius: 10px; box-shadow: 5px 5px 0 var(--red); transition: transform 0.25s var(--ease); }
+.footer-logo:hover img { transform: rotate(-2deg) scale(1.03); }
+
+@media (max-width: 480px) {
+  .permit-top { font-size: 9.5px; letter-spacing: 0.08em; padding: 9px 10px; }
+  .permit-no { padding: 2px 6px; }
+}
+
+/* homepage ride signboards: text sized to the shop's own width, always one line */
+.ride-shop { container-type: inline-size; }
+.ride-shop .shop-board-en { font-size: calc(var(--fs, 6.4) * 1cqw); white-space: nowrap; }
+.ride-shop .shop-board-hi { font-size: 3.6cqw; white-space: nowrap; }

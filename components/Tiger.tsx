@@ -19,7 +19,8 @@ export default function Tiger() {
       const vh = window.innerHeight;
       const hero = document.querySelector(".hero"), ride = document.querySelector("#ride"), contact = document.querySelector("#contact");
       const on = hero ? hero.getBoundingClientRect().bottom < vh * 0.4 : window.scrollY > 320;
-      const atContact = !!contact && contact.getBoundingClientRect().top < vh * 0.7;
+      const footer = document.querySelector(".footer");
+      const atContact = (!!contact && contact.getBoundingClientRect().top < vh * 0.7) || (!!footer && footer.getBoundingClientRect().top < vh * 0.85);
       const rr = ride?.getBoundingClientRect();
       const inRide = !!rr && window.innerWidth >= 900 && rr.top < vh * 0.5 && rr.bottom > vh * 0.5;
       const show = on && !atContact && !inRide;

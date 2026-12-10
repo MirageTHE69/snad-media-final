@@ -44,7 +44,7 @@ export default function WorkPage() {
           <div className="pill pill-yellow">Box office</div>
           <h2 className="h2 h2-shadow">Total <span className="yel">collections.</span></h2>
         </div>
-        <Tickets items={[{ v: "12M+", l: "views on our films" }, { v: "₹40Cr+", l: "media managed" }, { v: "250+", l: "brands on board" }, { v: "3.8x", l: "average ROAS" }]} />
+        <Tickets items={[{ v: "12M+", l: "views on our films" }, { v: "₹40Cr+", l: "media managed" }, { v: "500+", l: "brands on board" }, { v: "3.8x", l: "average ROAS" }]} />
         <p className="proof-note">Example numbers for now. Real results coming soon.</p>
       </section>
 

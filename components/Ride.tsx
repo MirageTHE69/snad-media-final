@@ -152,7 +152,7 @@ export default function Ride() {
           {STOPS.map((s) => (
             <div key={s.id} id={s.id} data-stop-panel="" className="ride-panel" style={{ width: "62vw" }}>
               <div className="ride-inner">
-                <div className="ride-shop" data-shop="">
+                <div className="ride-shop" data-shop="" style={{ ["--fs" as string]: s.name.length > 15 ? 4.9 : s.name.length > 12 ? 5.6 : 6.6 } as React.CSSProperties}>
                   <img src={s.img} alt={`${s.name} shop, ${s.service}`} width={s.w} height={s.h} loading="lazy" />
                   <div
                     className="shop-board"

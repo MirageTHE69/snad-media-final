@@ -134,10 +134,10 @@ export const CASES = [
 
 /** EXAMPLE stats */
 export const MILESTONES = [
-  { value: 9, suffix: "+", label: "years on the road", rot: -2 },
-  { value: 250, suffix: "+", label: "brands on board", rot: 1.5 },
-  { value: 1200, suffix: "+", label: "campaigns shipped", rot: -1 },
-  { value: 45, suffix: "+", label: "sorted humans", rot: 2 },
+  { value: 5, suffix: "+", label: "years on the road", rot: -2 },
+  { value: 500, suffix: "+", label: "brands on board", rot: 1.5 },
+  { value: 5000, suffix: "+", label: "campaigns shipped", rot: -1 },
+  { value: 50, suffix: "+", label: "sorted humans", rot: 2 },
 ];
 
 export const STUDIO = [
@@ -148,10 +148,10 @@ export const STUDIO = [
 
 /** EXAMPLE team (stock photos from Unsplash, names are placeholders) */
 export const CAST = [
-  { name: "Kabir Shah", role: "Founder & Chief Driver", img: "/team/member-2.webp", color: COLORS.red, route: "Strategy", fuel: "Cutting chai, 4 a day", since: "2017" },
-  { name: "Riya Mehta", role: "Creative Director", img: "/team/member-1.webp", color: COLORS.yellow, route: "Brand & Film", fuel: "Moodboards & mango lassi", since: "2018" },
-  { name: "Ananya Desai", role: "Head of Social", img: "/team/member-3.webp", color: COLORS.teal, route: "Social & Content", fuel: "Trending audio", since: "2020" },
-  { name: "Arjun Patel", role: "Tech Lead", img: "/team/member-4.webp", color: COLORS.purple, route: "Web & Automation", fuel: "Filter coffee, no sugar", since: "2019" },
+  { name: "Kabir Shah", role: "Founder & Chief Driver", img: "/team/member-2.webp", color: COLORS.red, route: "Strategy", fuel: "Cutting chai, 4 a day", since: "2021" },
+  { name: "Riya Mehta", role: "Creative Director", img: "/team/member-1.webp", color: COLORS.yellow, route: "Brand & Film", fuel: "Moodboards & mango lassi", since: "2021" },
+  { name: "Ananya Desai", role: "Head of Social", img: "/team/member-3.webp", color: COLORS.teal, route: "Social & Content", fuel: "Trending audio", since: "2023" },
+  { name: "Arjun Patel", role: "Tech Lead", img: "/team/member-4.webp", color: COLORS.purple, route: "Web & Automation", fuel: "Filter coffee, no sugar", since: "2022" },
 ];
 
 export const CONTACT = {

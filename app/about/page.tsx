@@ -5,17 +5,17 @@ import CtaBand from "@/components/services/CtaBand";
 import { asset } from "@/lib/assets";
 
 export const metadata: Metadata = {
-  title: "About: The garage",
-  description: "SNAD Media is a creative, media and technology agency from Alkapuri, Vadodara. Fassst, young and sorted since 2017.",
+  title: "About: Our story",
+  description: "SNAD Media is a creative, media and technology agency from Alkapuri, Vadodara. Fassst, young and sorted since 2021.",
 };
 
 /* EXAMPLE timeline: replace with SNAD's real story */
 const ROAD = [
-  { y: "2017", t: "First ride", d: "Three people, one laptop and a lot of chai in Alkapuri." },
-  { y: "2019", t: "Tech Tapri opens", d: "Our first websites and online stores go live." },
-  { y: "2021", t: "100 brands on board", d: "Studio Seven Nine, our martech garage, is born." },
-  { y: "2023", t: "The press rolls", d: "Print and packaging join the bazaar." },
-  { y: "2025", t: "45+ sorted humans", d: "250+ brands, seven shops, one very full adda." },
+  { y: "2021", t: "First ride", d: "Three people, one laptop and a lot of chai in Alkapuri." },
+  { y: "2022", t: "Tech Tapri opens", d: "Our first websites and online stores go live." },
+  { y: "2023", t: "100 brands on board", d: "Media, brand and research shops open their shutters." },
+  { y: "2024", t: "The press rolls", d: "Print and packaging join the bazaar." },
+  { y: "2025", t: "50+ sorted humans", d: "500+ brands, 5,000+ campaigns, one very full adda." },
 ];
 
 const VALUES = [
@@ -30,7 +30,6 @@ const PANELS = [
 ];
 
 export default function AboutPage() {
-  const garage = asset("/img/pages/about/about-garage.webp");
   const truck = asset("/img/pages/about/about-truck-back.webp");
   const vadodara = asset("/img/pages/about/about-vadodara.webp");
 
@@ -38,19 +37,11 @@ export default function AboutPage() {
     <main className="about-page">
       <section className="page-hero page-hero-yellow">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>About</b></nav>
-        <div className="pill pill-ink">The garage</div>
+        <div className="pill pill-ink">Our story</div>
         <h1 className="page-h1">Where the <span className="red">rickshaw</span> was built.</h1>
-        <p className="lead">SNAD Media started in a small garage-sized office in Alkapuri with one idea: brands deserve to be noticed, remembered and chosen. We&apos;ve been painting, tuning and driving ever since.</p>
+        <p className="lead">SNAD Media started in a small office in Alkapuri with one idea: brands deserve to be noticed, remembered and chosen. We&apos;ve been painting, tuning and driving ever since.</p>
       </section>
 
-      {garage ? (
-        <div className="pano pano-garage" data-reveal="">
-          <img src={garage} alt="The SNAD rickshaw being painted in a truck-art garage" width={2000} height={1372} />
-          <div className="pano-card" style={{ left: "1.8%", top: "80.7%", width: "24.5%", height: "17.5%" }} aria-hidden="true">
-            <b>Est. 2017</b><small>Workshop always open</small>
-          </div>
-        </div>
-      ) : null}
       <div className="border-strip" aria-hidden="true" />
 
       <section className="story">
