@@ -1,22 +1,21 @@
-import { CLIENTS_A, CLIENTS_B, type Client } from "@/lib/data";
+/* Client logos (files in public/img/clients, 250x150 each). Two marquee rows. */
+const LOGOS: [string, string][] = [
+  ["7", "Hyatt"], ["9", "Tata Motors"], ["39", "Nestlé"], ["38", "KitKat"], ["28", "IIM Ahmedabad"],
+  ["8", "Alembic"], ["35", "PhysicsWallah"], ["36", "TransStadia University"], ["25", "Shivanta Group"], ["4", "Ratnam Group"],
+  ["41", "Spice Cottage"], ["42", "NIGHM"], ["43", "TSA The Sorted Agency"], ["5", "Lilleria Group"], ["6", "Ritz Lane"],
+  ["3", "Nilamber Group"], ["29", "Sizzante"], ["32-1", "Ethnic thali restaurant"], ["all-logo", "Dutt Aashray"],
+];
+const ROW_A = LOGOS.slice(0, 10);
+const ROW_B = LOGOS.slice(10);
 
-function Wordmark({ c }: { c: Client }) {
-  return (
-    <div className="client">
-      <span className={`client-name client-${c.style}`} style={{ color: c.color }}>{c.name}</span>
-      <span className="client-tag">{c.tag}</span>
-    </div>
-  );
-}
-
-function Row({ list, reverse }: { list: Client[]; reverse?: boolean }) {
+function Row({ list, reverse }: { list: [string, string][]; reverse?: boolean }) {
   // duplicated so the -50% marquee loops seamlessly
   const items = [...list, ...list];
   return (
     <div className={`marquee ${reverse ? "marquee-rev" : ""}`}>
-      {items.map((c, i) => (
-        <div key={i} aria-hidden={i >= list.length}>
-          <Wordmark c={c} />
+      {items.map(([file, name], i) => (
+        <div key={i} className="client" aria-hidden={i >= list.length}>
+          <img src={`/img/clients/${file}.webp`} alt={i < list.length ? name : ""} width={250} height={150} />
         </div>
       ))}
     </div>
@@ -31,11 +30,11 @@ export default function Clients() {
           <div className="pill pill-yellow">Passenger list</div>
           <h2 id="clients-h" className="h2">Passengers we’ve <span className="yel">carried.</span></h2>
         </div>
-        <p>Hundreds of brands have taken the ride. A few of them, waving from the back seat.</p>
+        <p>500+ brands have taken the ride. A few of them, waving from the back seat.</p>
       </div>
       <div className="marquee-wrap">
-        <Row list={CLIENTS_A} />
-        <Row list={CLIENTS_B} reverse />
+        <Row list={ROW_A} />
+        <Row list={ROW_B} reverse />
       </div>
     </section>
   );
