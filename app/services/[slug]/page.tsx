@@ -5,31 +5,32 @@ import Steps from "@/components/services/Steps";
 import CtaBand from "@/components/services/CtaBand";
 import { accent } from "@/lib/data";
 import { asset } from "@/lib/assets";
-import { DETAIL_SERVICES, IMG, STEPS, serviceBySlug, stopFor } from "@/lib/services";
+import { DETAIL_SERVICES, IMG, STEPS, serviceByPath, stopFor } from "@/lib/services";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, breadcrumbs, faqSchema, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return DETAIL_SERVICES.map((s) => ({ slug: s.slug }));
+  return DETAIL_SERVICES.map((s) => ({ slug: s.path }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const svc = serviceBySlug(slug);
-  if (!svc) return {};
-  const stop = stopFor(svc);
-  return { title: `${stop.name}: ${stop.service}`, description: `${svc.tagline} ${svc.intro}` };
+  const svc = serviceByPath(slug);
+  if (!svc || !svc.detail) return {};
+  return pageMeta({ title: svc.seo.title, description: svc.seo.description, path: `/services/${svc.path}` });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const svc = serviceBySlug(slug);
+  const svc = serviceByPath(slug);
   if (!svc || !svc.detail) notFound();
   const stop = stopFor(svc);
 
-  const interior = asset(IMG.interior(slug));
-  const keeper = asset(IMG.keeper(slug));
-  const items = svc.items.map((it) => asset(IMG.item(slug, it.key)));
+  const interior = asset(IMG.interior(svc.slug));
+  const keeper = asset(IMG.keeper(svc.slug));
+  const items = svc.items.map((it) => asset(IMG.item(svc.slug, it.key)));
   const icons = STEPS.map((_, i) => asset(IMG.step(i)));
   const signpost = asset("/img/pages/services/signpost.webp");
 
@@ -38,6 +39,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       className="svc-detail"
       style={{ ["--c" as string]: accent(stop), ["--ct" as string]: stop.badgeText } as React.CSSProperties}
     >
+      <JsonLd
+        data={[
+          breadcrumbs([{ name: "Services", path: "/services" }, { name: stop.name, path: `/services/${svc.path}` }]),
+          { "@context": "https://schema.org", "@type": "Service", name: `${stop.name}: ${svc.seo.keyword}`, serviceType: svc.seo.keyword, description: svc.seo.description, url: `${SITE_URL}/services/${svc.path}`, provider: { "@id": `${SITE_URL}/#org` }, areaServed: ["Vadodara", "Gujarat", "India"] },
+          faqSchema(svc.faqs),
+        ]}
+      />
       <ShopHero svc={svc} stop={stop} interior={interior} />
       <div className="border-strip" aria-hidden="true" />
       <Shelf svc={svc} stop={stop} keeper={keeper} items={items} />

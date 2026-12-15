@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import BazaarMap from "@/components/services/BazaarMap";
 import RouteList from "@/components/services/RouteList";
@@ -8,10 +10,11 @@ import CtaBand from "@/components/services/CtaBand";
 import { asset } from "@/lib/assets";
 import { IMG, STEPS } from "@/lib/services";
 
-export const metadata: Metadata = {
-  title: "Services: The Bazaar",
-  description: "Seven shops, one sorted bazaar. Media, brand, technology, research, identity, strategy and print from SNAD Media, Vadodara.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Marketing, Branding & Web Services in Vadodara | SNAD Media",
+  description: "Seven services under one roof: media buying, social media & content, websites & SEO, market research, logo design, brand strategy and print & packaging.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const map = asset("/img/pages/services/svc-map.webp");
@@ -20,6 +23,7 @@ export default function ServicesPage() {
 
   return (
     <main className="svc-page">
+      <JsonLd data={breadcrumbs([{ name: "Services", path: "/services" }])} />
       <section className="svc-hero">
         <div className="svc-hero-text">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>Services</b></nav>

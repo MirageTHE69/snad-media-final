@@ -142,6 +142,6 @@ export const NAV = [
   { href: "/#ride", label: "The Ride" },
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
+  { href: "/about-us", label: "About" },
   { href: "/careers", label: "Careers" },
 ];

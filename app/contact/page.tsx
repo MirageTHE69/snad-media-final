@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import BookingForm from "@/components/contact/BookingForm";
@@ -6,10 +8,11 @@ import { Faq } from "@/components/services/Detail";
 import { asset } from "@/lib/assets";
 import { CONTACT } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Contact: Book a ride",
-  description: "Book a ride with SNAD Media. Tell us what you're building and we'll come back with a plan. 23 Nandanvan Society, Alkapuri, Vadodara.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact SNAD Media | Book a Strategy Call in Vadodara",
+  description: "Book a ride with SNAD Media. Call 089802 07979, email hello@snadmedia.com or visit us at 23 Nandanvan Society, Faramji Rd, Alkapuri, Vadodara.",
+  path: "/contact",
+});
 
 const MAPS = "https://www.google.com/maps/search/?api=1&query=23+Nandanvan+Society+Faramji+Rd+Alkapuri+Vadodara+390007";
 
@@ -27,6 +30,7 @@ export default function ContactPage() {
 
   return (
     <main className="contact-page">
+      <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} />
       <section className="page-hero page-hero-teal">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>Contact</b></nav>
         <div className="pill pill-ink">The rickshaw stand</div>

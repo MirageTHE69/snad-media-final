@@ -21,7 +21,7 @@ export default function Footer() {
           <div className="footer-h">EXPLORE</div>
           <Link href="/services">Services</Link>
           <Link href="/work">Work</Link>
-          <Link href="/about">About</Link>
+          <Link href="/about-us">About</Link>
           <Link href="/careers">Careers</Link>
           <Link href="/contact">Contact</Link>
           <div className="socials">

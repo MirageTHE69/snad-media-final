@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Cast from "@/components/Cast";
 import CtaBand from "@/components/services/CtaBand";
 import { asset } from "@/lib/assets";
 
-export const metadata: Metadata = {
-  title: "About: Our story",
-  description: "SNAD Media is a creative, media and technology agency from Alkapuri, Vadodara. Fassst, young and sorted since 2021.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "About SNAD Media | Creative Agency in Alkapuri, Vadodara",
+  description: "Meet SNAD Media: a fassst, young and sorted creative, media and technology agency from Alkapuri, Vadodara. Our story, values and the team.",
+  path: "/about-us",
+});
 
 /* EXAMPLE timeline: replace with SNAD's real story */
 const ROAD = [
@@ -35,6 +38,7 @@ export default function AboutPage() {
 
   return (
     <main className="about-page">
+      <JsonLd data={breadcrumbs([{ name: "About us", path: "/about-us" }])} />
       <section className="page-hero page-hero-yellow">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>About</b></nav>
         <div className="pill pill-ink">Our story</div>

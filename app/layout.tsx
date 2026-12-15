@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Yatra_One } from "next/font/google";
 import "./globals.css";
+import JsonLd from "@/components/JsonLd";
+import { OG_IMAGE, ORG_SCHEMA, SITE_URL } from "@/lib/seo";
 import "./inner.css";
 import "./pages.css";
 import { SoundProvider } from "@/components/SoundProvider";
@@ -13,15 +15,17 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: 
 const yatra = Yatra_One({ weight: "400", subsets: ["latin", "devanagari"], variable: "--font-yatra", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: "SNAD Media | SNAD ki Sawari", template: "%s | SNAD Media" },
-  description:
-    "SNAD Media is a creative, media and technology agency from Alkapuri, Vadodara. Hop in for a rickshaw ride through our seven services. #FassstYoung&Sorted",
-  openGraph: {
-    title: { default: "SNAD Media | SNAD ki Sawari", template: "%s | SNAD Media" },
-    description: "Brands people can’t stop looking at. A creative, media and technology agency from Vadodara.",
-    images: ["/img/hero-bg-hd.webp"],
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: "SNAD Media | Digital Marketing & Branding Agency in Vadodara", template: "%s | SNAD Media" },
+  description: "SNAD Media is a creative, media and technology agency in Alkapuri, Vadodara. Branding, social media, ads, websites and print for 500+ brands.",
+  applicationName: "SNAD Media",
+  keywords: ["digital marketing agency in Vadodara", "branding agency Vadodara", "website development Vadodara", "social media marketing Vadodara", "performance marketing agency", "SNAD Media"],
+  authors: [{ name: "SNAD Media", url: SITE_URL }],
+  creator: "SNAD Media",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  openGraph: { type: "website", siteName: "SNAD Media", locale: "en_IN", images: [{ url: OG_IMAGE, width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: true, email: true, address: true },
 };
 
 export const viewport: Viewport = {
@@ -39,6 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${outfit.variable} ${yatra.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: splashScript }} />
+        <JsonLd data={ORG_SCHEMA} />
       </head>
       <body>
         <SoundProvider>

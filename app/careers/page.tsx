@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import RolesAndApply from "@/components/careers/RolesAndApply";
 import Steps from "@/components/services/Steps";
@@ -6,10 +8,11 @@ import { asset } from "@/lib/assets";
 import { HIRING_STEPS, PERKS, ROLES } from "@/lib/careers";
 import { IMG, STEPS } from "@/lib/services";
 
-export const metadata: Metadata = {
-  title: "Careers: Drivers wanted",
-  description: "Join SNAD Media in Vadodara. Open roles for designers, editors, marketers and developers. Licence optional.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Careers at SNAD Media | Marketing & Design Jobs in Vadodara",
+  description: "Drivers wanted, licence optional. Open roles for designers, video editors, performance marketers and developers at SNAD Media, Vadodara.",
+  path: "/careers",
+});
 
 /* the 4 blank oval posters painted on the wall */
 const OVALS = [17.8, 35.2, 52.6, 70].map((left) => ({ left, top: 23.2, width: 14, height: 31.7 }));
@@ -23,6 +26,7 @@ export default function CareersPage() {
 
   return (
     <main className="careers-page">
+      <JsonLd data={breadcrumbs([{ name: "Careers", path: "/careers" }])} />
       <section className="page-hero page-hero-purple">
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>Careers</b></nav>
         <div className="pill pill-yellow">Drivers wanted</div>

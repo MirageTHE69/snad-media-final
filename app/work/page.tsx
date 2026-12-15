@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import WorkGrid from "@/components/work/WorkGrid";
 import Tickets from "@/components/work/Tickets";
 import CtaBand from "@/components/services/CtaBand";
 import { asset } from "@/lib/assets";
 
-export const metadata: Metadata = {
-  title: "Work: Now showing",
-  description: "Case studies from SNAD Media: campaigns, films and launches that went housefull.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Case Studies & Portfolio | SNAD Media, Vadodara",
+  description: "Campaigns, films and launches by SNAD Media: results for brands in Vadodara, Gujarat and across India. Pick a genre and grab a seat.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   const cinema = asset("/img/pages/work/work-cinema.webp");
   return (
     <main className="work-page">
+      <JsonLd data={breadcrumbs([{ name: "Work", path: "/work" }])} />
       <section className="work-hero">
         <div className="work-hero-head">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>Work</b></nav>

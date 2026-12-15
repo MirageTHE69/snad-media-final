@@ -341,3 +341,6 @@
   .shutter { display: none; }
   .pin, .quiz-card, .signpost-ico, .quiz-parrot img, .next-rick, .shop-window-sign { animation: none !important; }
 }
+
+/* keyword line inside the service H1 (SEO) */
+.shop-h1-kw { display: block; margin-top: 10px; font: 800 clamp(16px, 1.6vw, 22px)/1.2 var(--body); color: var(--ct, var(--ink)); -webkit-text-stroke: 0; text-shadow: none; letter-spacing: 0.01em; }

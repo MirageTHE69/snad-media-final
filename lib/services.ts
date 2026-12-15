@@ -14,6 +14,9 @@ export type ServiceDetail = {
   caseIdx: number;
   /** pin position on svc-map (percent of the image) */
   pin: { x: number; y: number };
+  /** URL slug: /services/<path> (keyword-based for SEO) */
+  path: string;
+  seo: { title: string; description: string; keyword: string };
   /** false = no detail page yet; links go to the contact form with this stop picked */
   detail: boolean;
   /** blank card painted in the interior art (percent box): the site writes a shop sign on it */
@@ -29,7 +32,8 @@ export const STEPS = [
 
 export const SERVICES: ServiceDetail[] = [
   {
-    slug: "media-mandi", stopId: "stop-media", pin: { x: 18.4, y: 89.3 }, caseIdx: 2, detail: true,
+    slug: "media-mandi", path: "performance-marketing",
+    seo: { title: "Performance Marketing & Media Buying Agency Vadodara | SNAD", description: "Media Mandi by SNAD Media plans and buys media that pays back: Meta and Google ads, performance marketing, TV, radio, OOH and MarTech in Gujarat.", keyword: "Media Buying & Performance Marketing" }, stopId: "stop-media", pin: { x: 18.4, y: 89.3 }, caseIdx: 2, detail: true,
     tagline: "Attention, bought at the right price.",
     intro: "Media Mandi is where your money meets the right eyeballs. We plan where your audience actually is, buy it smart, and keep tuning until every rupee pulls its weight.",
     keeperLine: "Aao seth! Fresh reach, best rates. Today's special: performance that pays back.",
@@ -48,7 +52,8 @@ export const SERVICES: ServiceDetail[] = [
     ],
   },
   {
-    slug: "brand-bazaar", stopId: "stop-brand", pin: { x: 39.3, y: 50.5 }, caseIdx: 1, detail: true,
+    slug: "brand-bazaar", path: "social-media-marketing",
+    seo: { title: "Social Media Marketing & Content Agency in Vadodara | SNAD", description: "Brand Bazaar is SNAD Media's content studio: social media management, reels, ad films, influencer campaigns and launches for brands in Gujarat.", keyword: "Social Media, Content & Film" }, stopId: "stop-brand", pin: { x: 39.3, y: 50.5 }, caseIdx: 1, detail: true,
     sign: { left: 18.5, top: 79, width: 18, height: 17.5 },
     tagline: "Everything your brand says, shows and shoots.",
     intro: "From the daily reel to the big launch film, Brand Bazaar is our content kitchen. Ideas that feel native to the feed, made fast and looking sharp.",
@@ -69,7 +74,8 @@ export const SERVICES: ServiceDetail[] = [
     ],
   },
   {
-    slug: "tech-tapri", stopId: "stop-technology", pin: { x: 55.5, y: 40.3 }, caseIdx: 0, detail: true,
+    slug: "tech-tapri", path: "website-development",
+    seo: { title: "Website Development & SEO Company in Vadodara | SNAD Media", description: "Tech Tapri builds fast websites, Shopify stores and automations, with SEO built in. Web design and development from SNAD Media, Vadodara.", keyword: "Website Development, SEO & Automation" }, stopId: "stop-technology", pin: { x: 55.5, y: 40.3 }, caseIdx: 0, detail: true,
     sign: { left: 6, top: 76.9, width: 27.8, height: 19.2 },
     tagline: "Websites, stores and the machinery behind them.",
     intro: "Tech Tapri brews fast websites, smooth stores and the automations that keep your marketing running while you sleep. Served hot, built to last.",
@@ -90,7 +96,8 @@ export const SERVICES: ServiceDetail[] = [
     ],
   },
   {
-    slug: "research-raddiwala", stopId: "stop-research", pin: { x: 50.8, y: 89.9 }, caseIdx: 0, detail: true,
+    slug: "research-raddiwala", path: "market-research",
+    seo: { title: "Market Research & Marketing Analytics in Vadodara | SNAD", description: "Research Raddiwala turns data into decisions: market research, consumer insight, campaign analytics and usability testing for brands in Gujarat.", keyword: "Market Research & Analytics" }, stopId: "stop-research", pin: { x: 50.8, y: 89.9 }, caseIdx: 0, detail: true,
     sign: { left: 5.3, top: 81.8, width: 24.8, height: 16.9 },
     tagline: "We dig through the data so you don't have to.",
     intro: "Every big decision deserves more than a hunch. Research Raddiwala sorts the useful from the raddi: market studies, customer insight and campaign numbers, turned into plain answers.",
@@ -110,7 +117,8 @@ export const SERVICES: ServiceDetail[] = [
     ],
   },
   {
-    slug: "logo-lohar", stopId: "stop-identity", pin: { x: 70.4, y: 27.7 }, caseIdx: 1, detail: true,
+    slug: "logo-lohar", path: "logo-brand-identity",
+    seo: { title: "Logo Design & Brand Identity Agency in Vadodara | SNAD Media", description: "Logo Lohar designs logos, identity systems and brand guidelines that work everywhere. Brand identity design by SNAD Media in Alkapuri, Vadodara.", keyword: "Logo Design & Brand Identity" }, stopId: "stop-identity", pin: { x: 70.4, y: 27.7 }, caseIdx: 1, detail: true,
     sign: { left: 7.2, top: 80, width: 27, height: 16.9 },
     tagline: "Logos and identities, forged to last.",
     intro: "A brand identity has to survive a business card, a billboard and a phone screen. At Logo Lohar we hammer out logos and systems that are simple, strong and unmistakably yours.",
@@ -129,7 +137,8 @@ export const SERVICES: ServiceDetail[] = [
     ],
   },
   {
-    slug: "chai-pe-charcha", stopId: "stop-strategy", pin: { x: 71.5, y: 83 }, caseIdx: 0, detail: false,
+    slug: "chai-pe-charcha", path: "brand-strategy",
+    seo: { title: "Brand Strategy & Positioning Consultants in Vadodara | SNAD", description: "Chai pe Charcha is SNAD Media's brand strategy desk: positioning, audience and messaging, sorted before a single pixel moves.", keyword: "Brand Strategy & Positioning" }, stopId: "stop-strategy", pin: { x: 71.5, y: 83 }, caseIdx: 0, detail: false,
     tagline: "Strategy, sorted over chai.",
     intro: "Before a single pixel moves, we sit down and talk. Chai pe Charcha is where we work out who you're for, what you stand for and what you should say, so everything after it hits harder.",
     keeperLine: "Baitho beta, chai piyo. First we understand, then we make a plan.",
@@ -147,7 +156,8 @@ export const SERVICES: ServiceDetail[] = [
     ],
   },
   {
-    slug: "printing-press", stopId: "stop-print", pin: { x: 88.3, y: 56.6 }, caseIdx: 0, detail: false,
+    slug: "printing-press", path: "printing-packaging",
+    seo: { title: "Printing & Packaging Design Services in Vadodara | SNAD", description: "SNAD Printing Press designs and prints business cards, packaging, hoardings and print ads, with eco-friendly options and delivery across India.", keyword: "Print & Packaging Design" }, stopId: "stop-print", pin: { x: 88.3, y: 56.6 }, caseIdx: 0, detail: false,
     tagline: "From your pocket to the shelf.",
     intro: "Some things still need to be held. SNAD Printing Press designs and produces print that people keep: business cards, packaging that sells from the shelf and outdoor that stops traffic.",
     keeperLine: "Chhapai ekdum first class! Cards, boxes, banners: sab kuch, time pe.",
@@ -168,11 +178,12 @@ export const SERVICES: ServiceDetail[] = [
 
 export const stopFor = (s: ServiceDetail): Stop => STOPS.find((x) => x.id === s.stopId)!;
 export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === slug);
+export const serviceByPath = (path: string) => SERVICES.find((s) => s.path === path);
 export const slugForStop = (stopId: string) => SERVICES.find((s) => s.stopId === stopId)!.slug;
 /** shops that have their own page */
 export const DETAIL_SERVICES = SERVICES.filter((s) => s.detail);
 /** where a shop links: its own page, or the contact form with the stop pre-selected */
-export const serviceHref = (s: ServiceDetail) => (s.detail ? `/services/${s.slug}` : `/contact?stop=${encodeURIComponent(stopFor(s).short)}`);
+export const serviceHref = (s: ServiceDetail) => (s.detail ? `/services/${s.path}` : `/contact?stop=${encodeURIComponent(stopFor(s).short)}`);
 export const serviceHrefByStop = (stopId: string) => serviceHref(SERVICES.find((s) => s.stopId === stopId)!);
 export const serviceCta = (s: ServiceDetail) => (s.detail ? "Step inside →" : "Book this stop →");
 

@@ -6,6 +6,8 @@ import Tickets from "@/components/work/Tickets";
 import CtaBand from "@/components/services/CtaBand";
 import { CASE_STUDIES, caseBySlug } from "@/lib/cases";
 import { serviceBySlug, serviceHref, stopFor } from "@/lib/services";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -15,7 +17,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = caseBySlug((await params).slug);
-  return c ? { title: `${c.client}: ${c.logline}`, description: `${c.plot} Result: ${c.metric} ${c.metricLabel}.` } : {};
+  return c ? pageMeta({ title: `${c.client} Case Study: ${c.metric} ${c.metricLabel} | SNAD Media`, description: `How SNAD Media helped ${c.client} (${c.industry}) achieve ${c.metric} ${c.metricLabel}. ${c.plot}`.slice(0, 158), path: `/work/${c.slug}`, image: c.poster }) : {};
 }
 
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -30,6 +32,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
   return (
     <main className="case-page" style={{ ["--c" as string]: c.color } as React.CSSProperties}>
+      <JsonLd data={breadcrumbs([{ name: "Work", path: "/work" }, { name: c.client, path: `/work/${c.slug}` }])} />
       <section className="case-hero">
         <div className="case-poster" data-reveal="">
           <img src={c.poster} alt={`${c.client} campaign poster`} width={c.posterW} height={c.posterH} />

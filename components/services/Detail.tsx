@@ -15,7 +15,7 @@ export function ShopHero({ svc, stop, interior }: { svc: ServiceDetail; stop: St
           <span className="stop-badge stop-badge-lg">STOP {stop.no} / 07</span>
           <span className="shop-hero-service">{stop.service}</span>
         </div>
-        <h1 className="page-h1 shop-h1">{stop.name}</h1>
+        <h1 className="page-h1 shop-h1">{stop.name}<span className="shop-h1-kw">{svc.seo.keyword}</span></h1>
         <div className="shop-hindi">{stop.hindi}</div>
         <p className="shop-tagline">{svc.tagline}</p>
         <p className="lead">{svc.intro}</p>
@@ -166,7 +166,7 @@ export function NextStop({ svc }: { svc: ServiceDetail }) {
   const card = (s: ServiceDetail, dir: "prev" | "next") => {
     const st = stopFor(s);
     return (
-      <Link href={`/services/${s.slug}`} className={`next-card next-${dir}`} style={{ ["--c" as string]: accent(st), ["--ct" as string]: st.badgeText } as React.CSSProperties}>
+      <Link href={`/services/${s.path}`} className={`next-card next-${dir}`} style={{ ["--c" as string]: accent(st), ["--ct" as string]: st.badgeText } as React.CSSProperties}>
         <span className="next-label">{dir === "next" ? "Next stop →" : "← Previous stop"}</span>
         <ShopFront stop={st} className="next-shop" />
         <b>{st.name}</b>
